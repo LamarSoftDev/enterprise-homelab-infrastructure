@@ -53,11 +53,19 @@ enterprise-homelab-infrastructure/
    ```
    Update `.env` with secure credentials and local domain configuration.
 
-3. **Deploy individual stacks via Docker Compose or Portainer**
+3. **Create the shared reverse-proxy Docker network**
+   ```bash
+   docker network create proxy_net
+   ```
+
+4. **Deploy individual stacks via Docker Compose or Portainer**
    ```bash
    docker compose -f compose/networking/docker-compose.yml up -d
    docker compose -f compose/identity-security/docker-compose.yml up -d
    docker compose -f compose/devops-cicd/docker-compose.yml up -d
+   docker compose -f compose/dev-environments/docker-compose.yml up -d
+   docker compose -f compose/observability-ops/docker-compose.yml up -d
+   docker compose -f compose/knowledge-productivity/docker-compose.yml up -d
    ```
 
 ## Author
