@@ -1,0 +1,17 @@
+version: "3.8"
+
+networks:
+  npm_net:
+    external: true
+    name: nginx-proxy-manager-2_default
+
+services:
+  it-tools:
+    image: corentinth/it-tools:latest
+    container_name: it-tools
+    ports:
+      - "3040:80"
+    networks:
+      - default
+      - npm_net
+    restart: unless-stopped

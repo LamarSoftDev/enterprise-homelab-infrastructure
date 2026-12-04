@@ -1,0 +1,28 @@
+version: "3.8"
+
+networks:
+  npm_net:
+    external: true
+    name: nginx-proxy-manager-2_default
+
+services:
+  
+  yaade:
+    image: esperotech/yaade:latest
+    container_name: yaade
+    environment:
+      - YAADE_ADMIN_USERNAME=admin
+      - TZ=America/New_York
+    volumes:
+      - yaade_data:/app/data
+    ports:
+      - "3060:9339"
+    networks:
+      - default
+      - npm_net
+    restart: unless-stopped
+
+volumes:
+  filebrowser_database:
+  filebrowser_config:
+  yaade_data:

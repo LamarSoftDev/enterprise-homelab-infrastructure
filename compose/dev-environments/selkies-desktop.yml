@@ -1,0 +1,34 @@
+version: "3.8"
+
+networks:
+  npm_net:
+    external: true
+    name: nginx-proxy-manager-2_default
+
+services:
+  selkies:
+    image: lscr.io/linuxserver/webtop:ubuntu-xfce
+    container_name: selkies-desktop
+    security_opt:
+      - seccomp:unconfined
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=America/New_York
+      - CUSTOM_USER=lamar-admin
+      - PASSWORD=${DEFAULT_ADMIN_PASSWORD}
+      - TITLE=Selkies Desktop
+    volumes:
+      - selkies_config:/config
+      - /srv/samba/shared/projects:/config/projects
+    ports:
+      - "3025:3000"
+      - "3026:3001"
+    shm_size: "1gb"
+    networks:
+      - default
+      - npm_net
+    restart: unless-stopped
+
+volumes:
+  selkies_config:

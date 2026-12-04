@@ -1,0 +1,20 @@
+services:
+  pihole:
+    container_name: pihole
+    image: pihole/pihole:latest
+    restart: unless-stopped
+    ports:
+      - "${SERVER_IP}:53:53/tcp"
+      - "${SERVER_IP}:53:53/udp"
+      - "8080:80/tcp"
+    environment:
+      TZ: "America/New_York"
+      FTLCONF_webserver_api_password: "${DEFAULT_ADMIN_PASSWORD}"
+      FTLCONF_dns_listeningMode: "all"
+    volumes:
+      - pihole_data:/etc/pihole
+      - dnsmasq_data:/etc/dnsmasq.d
+
+volumes:
+  pihole_data:
+  dnsmasq_data:

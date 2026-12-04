@@ -1,0 +1,25 @@
+version: "3.8"
+
+services:
+  code-server:
+    image: lscr.io/linuxserver/code-server:latest
+    container_name: code-server
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=America/New_York
+      - PASSWORD=${DEFAULT_ADMIN_PASSWORD} # Optional if putting behind Authentik SSO
+      - SUDO_PASSWORD=${DEFAULT_ADMIN_PASSWORD} # Allows you to run 'sudo apt install' inside the terminal
+      - DEFAULT_WORKSPACE=/config/workspace
+      # Automatically installs Python, Node.js, OpenJDK (Java), and Docker CLI inside code-server
+      - DOCKER_MODS=linuxserver/mods:universal-package-install|linuxserver/mods:code-server-python3|linuxserver/mods:universal-docker
+      - INSTALL_PACKAGES=openjdk-21-jdk maven nodejs npm git build-essential
+    volumes:
+      - code_server_config:/config
+      - /var/run/docker.sock:/var/run/docker.sock # Lets you manage/build Docker containers from VS Code terminal
+    ports:
+      - "8443:8443"
+    restart: unless-stopped
+
+volumes:
+  code_server_config:

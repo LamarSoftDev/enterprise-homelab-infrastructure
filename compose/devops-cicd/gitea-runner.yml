@@ -1,0 +1,30 @@
+version: "3.8"
+
+networks:
+  gitea_net:
+    external: true
+    name: gitea_default
+  npm_net:
+    external: true
+    name: nginx-proxy-manager-2_default
+
+services:
+  gitea-runner:
+    image: gitea/act_runner:latest
+    container_name: gitea-runner
+    environment:
+      - GITEA_INSTANCE_URL=http://gitea:3000
+      - GITEA_RUNNER_REGISTRATION_TOKEN=${GITEA_RUNNER_TOKEN}
+      - GITEA_RUNNER_NAME=lab-runner-1
+      - GITEA_RUNNER_LABELS=ubuntu-latest:docker://node:20-bookworm,sonar:docker://sonarsource/sonar-scanner-cli:latest
+    volumes:
+      - runner_data:/data
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - default
+      - gitea_net
+      - npm_net
+    restart: unless-stopped
+
+volumes:
+  runner_data:

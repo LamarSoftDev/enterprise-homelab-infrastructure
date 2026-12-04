@@ -1,0 +1,27 @@
+version: "3.8"
+
+networks:
+  npm_net:
+    external: true
+    name: nginx-proxy-manager-2_default
+
+services:
+
+  vaultwarden:
+    image: vaultwarden/server:latest
+    container_name: vaultwarden
+    environment:
+      - DOMAIN=https://vault.lab
+      - SIGNUPS_ALLOWED=true
+      - TZ=America/New_York
+    volumes:
+      - vaultwarden_data:/data
+    ports:
+      - "3050:80"
+    networks:
+      - default
+      - npm_net
+    restart: unless-stopped
+
+volumes:
+  vaultwarden_data:
